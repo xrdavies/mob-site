@@ -8,13 +8,14 @@ const sections: [string, string][] = [
   ['awake', 'Keep it awake'], ['upgrade', 'Upgrade'], ['uninstall', 'Uninstall'],
 ];
 ---
-<DocLayout title="Install on macOS" description="Install mobd on a Mac: the installer, Screen Recording and Accessibility permissions, starting at login, upgrading and uninstalling." lead="On a Mac, the agent works on the Mac's own screen, shared by every conversation, while a user is logged in." sections={sections}>
+<DocLayout title="Install on macOS" description="Install mobd on a Mac: the installer, the macOS permissions it asks for (Screen Recording, Accessibility, Local Network, folders), starting at login, upgrading and uninstalling." lead="On a Mac, the agent works on the Mac's own screen, shared by every conversation, while a user is logged in." sections={sections}>
   <section id="requirements">
     <h2>Requirements</h2>
     <ul>
       <li>A Mac with <strong>Apple Silicon</strong> and <strong>macOS 13</strong> or later. Intel Macs are not supported.</li>
       <li>A user who stays logged in. mobd runs as that user, like any app.</li>
       <li>At least one agent installed and set up (account or API key) as that user: Codex, Claude Code or Pi (<a href="/configure/#agents">how</a>).</li>
+      <li>Someone at the Mac when mobd first starts, to allow the <a href="#permissions">macOS permissions</a> it asks for.</li>
     </ul>
   </section>
 
@@ -37,15 +38,17 @@ sh install.sh --install-dir /absolute/path</pre>
 
   <section id="permissions">
     <h2>Permissions</h2>
-    <p>mobd asks for missing permissions the first time it starts. You can also grant them in <strong>System Settings → Privacy &amp; Security</strong>.</p>
+    <p>When <code>mobd start</code> runs in Terminal, it asks for each missing permission in turn and macOS shows its prompt: click <strong>Allow</strong>. Only you can allow them; macOS does not let mobd turn them on itself, and the Mob apps cannot answer a prompt from your phone or laptop later. So do this at the Mac.</p>
     <div class="overflow-x-auto"><table>
-      <thead><tr><th scope="col">Permission</th><th scope="col">Used for</th></tr></thead>
+      <thead><tr><th scope="col">Permission</th><th scope="col">Used for</th><th scope="col">Without it</th></tr></thead>
       <tbody>
-        <tr><td>Screen &amp; System Audio Recording</td><td>Screenshots and the live view</td></tr>
-        <tr><td>Accessibility</td><td>The agent's clicks and typing, and controlling the Mac from your device</td></tr>
+        <tr><td>Screen &amp; System Audio Recording <strong>(required)</strong></td><td>Screenshots and the live view</td><td>No live view; the agent can't see the screen</td></tr>
+        <tr><td>Accessibility <strong>(required)</strong></td><td>The agent's clicks and typing, and controlling the Mac from your device</td><td>The agent and the live view can't click or type</td></tr>
+        <tr><td>Local Network</td><td>The live view reaching your phone or laptop on the same network, and agents reaching devices and services on it</td><td>The live view falls back to a slower connection; agents can't reach local devices</td></tr>
+        <tr><td>Desktop, Documents and Downloads folders (or Full Disk Access)</td><td>Agents working on files in those folders</td><td>Agents can't open files there; folders elsewhere still work</td></tr>
       </tbody>
     </table></div>
-    <p>mobd captures the screen itself; Screen Sharing does not need to be on. After granting a permission, run <code>mobd restart</code>.</p>
+    <p>Later, <code>mobd permissions</code> asks again for any that are missing. You can also change them in <strong>System Settings → Privacy &amp; Security</strong>; then run <code>mobd restart</code>. mobd captures the screen itself; Screen Sharing does not need to be on. On the Mac you use Mob Desktop on, its <strong>Settings → This computer</strong> lists them, each with <strong>Allow…</strong>.</p>
   </section>
 
   <section id="start">
