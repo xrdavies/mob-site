@@ -16,7 +16,7 @@ const sections: [string, string][] = [
     <h2>Set up the office computer</h2>
     <p>The office computer runs <strong>Linux</strong> or <strong>macOS</strong>. <code>mobd usb status</code> there says <em>ready</em>, or why not.</p>
     <h3>macOS</h3>
-    <p>Nothing to set up: the installer and <code>mobd upgrade</code> put mobd's USB receiver (<code>MobUSB.app</code>) next to mobd, in <code>~/.local/lib/mobd</code>. mobd starts it when a device is shared and stops it a minute after the last one. No sudo, and macOS asks nothing. If <code>mobd usb status</code> says the receiver is missing (after upgrading from mobd 0.6 or older), install it once:</p>
+    <p>Nothing to set up: the installer and <code>mobd upgrade</code> put mobd's USB receiver (<code>MobUSB.app</code>) next to mobd, in <code>~/.local/lib/mobd</code>. mobd starts it when a device is shared and stops it a minute after the last one. No sudo, and macOS asks nothing. If <code>mobd usb status</code> says the receiver is missing, install it once:</p>
     <pre>mobd usb setup
 mobd usb status</pre>
     <p>The device then appears in System Information → USB like one plugged in, and its drivers and tools use it.</p>
