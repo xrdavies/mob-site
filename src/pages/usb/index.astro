@@ -14,7 +14,14 @@ const sections: [string, string][] = [
   </section>
   <section id="setup">
     <h2>Set up the office computer</h2>
-    <p>The office computer must run <strong>Linux</strong>. Once, as the user that runs mobd:</p>
+    <p>The office computer runs <strong>Linux</strong> or <strong>macOS</strong>. <code>mobd usb status</code> there says <em>ready</em>, or why not.</p>
+    <h3>macOS</h3>
+    <p>Nothing to set up: the installer and <code>mobd upgrade</code> put mobd's USB receiver (<code>MobUSB.app</code>) next to mobd, in <code>~/.local/lib/mobd</code>. mobd starts it when a device is shared and stops it a minute after the last one. No sudo, and macOS asks nothing. If <code>mobd usb status</code> says the receiver is missing (after upgrading from mobd 0.6 or older), install it once:</p>
+    <pre>mobd usb setup
+mobd usb status</pre>
+    <p>The device then appears in System Information → USB like one plugged in, and its drivers and tools use it.</p>
+    <h3>Linux</h3>
+    <p>Once, as the user that runs mobd:</p>
     <pre>sudo mobd usb setup
 mobd usb status</pre>
     <p>Setup loads the kernel's USB/IP importer (<code>vhci-hcd</code>, at every boot too) and installs a small root helper that only attaches and detaches shared devices for that user; mobd itself keeps running as you. <code>mobd usb status</code> says <em>ready</em> or why not. <code>sudo mobd usb remove</code> undoes it.</p>
@@ -39,7 +46,7 @@ mobd usb status</pre>
   <section id="limits">
     <h2>Limits</h2>
     <ul>
-      <li>The office computer must run Linux. An office computer running macOS can't receive devices yet: that needs a USB entitlement from Apple.</li>
+      <li>The office computer runs Linux or macOS (Apple Silicon, macOS 13 or later). Windows office computers can't receive devices yet.</li>
       <li>Sharing is from Mob Desktop on macOS. Phones and tablets neither share devices nor control shares.</li>
       <li>While shared, only the office computer can use the device. One computer at a time.</li>
       <li>Speed depends on the connection: fine for flashing and debugging on the office network, slower through a relay.</li>

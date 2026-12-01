@@ -121,7 +121,7 @@ test('released products get downloads and notes; the site is English, CSP-clean 
   for (const text of ['Set handle…', 'Move @handle here', 'Cancel', 'needs you', '24 hours', 'same office computer']) assert.ok(collab.includes(text), `Agents together: ${text}`);
   assert.match(home, /href="\/collaborate\/"/, 'the home page links Agents together');
   const usb = site.read('usb/index.html');
-  for (const text of ['sudo mobd usb setup', 'mobd usb status', 'Stop sharing', 'Detach anyway', 'Linux', 'entitlement']) assert.ok(usb.includes(text), `USB devices: ${text}`);
+  for (const text of ['sudo mobd usb setup', 'mobd usb status', 'Stop sharing', 'Detach anyway', 'Linux', 'macOS', 'MobUSB.app']) assert.ok(usb.includes(text), `USB devices: ${text}`);
   assert.match(site.read('commands/index.html'), /mobd usb remove/, 'commands list mobd usb');
   const index = JSON.parse(site.read('search.json'));
   for (const url of ['/install/linux/#firewall', '/pair/#link', '/faq/#report', '/privacy/', '/files/#directory', '/collaborate/#ask', '/usb/#setup', '/files/#desktop', '/files/#mobile']) assert.ok(index.some(e => e.url === url), `search finds ${url}`);

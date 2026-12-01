@@ -40,10 +40,12 @@ const groups: [string, string, [string, string][]][] = [
     ['mobd desktops logs SESSION', "Show a desktop's logs"],
     ['mobd desktops seed SESSION', "Make this conversation's browser profiles the start of every new conversation's"],
   ]],
-  ['usb', 'USB devices (Linux)', [
-    ['sudo mobd usb setup', 'Let this computer use USB devices shared from Mob Desktop (once, as the user that runs mobd)'],
+  ['usb', 'USB devices', [
     ['mobd usb status', 'Whether shared devices can be used here, or why not'],
-    ['sudo mobd usb remove', 'Undo setup'],
+    ['sudo mobd usb setup', 'Linux: let this computer use USB devices shared from Mob Desktop (once, as the user that runs mobd)'],
+    ['sudo mobd usb remove', 'Linux: undo setup'],
+    ['mobd usb setup', "macOS: install mobd's USB receiver if it is missing (no sudo)"],
+    ['mobd usb remove', "macOS: remove the USB receiver"],
   ]],
 ];
 const sections: [string, string][] = [...groups.map(([id, label]) => [id, label] as [string, string]), ['config', 'Configuration']];

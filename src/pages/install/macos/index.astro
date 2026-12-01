@@ -23,7 +23,7 @@ const sections: [string, string][] = [
     <h2>Install</h2>
     <p>In Terminal, as your normal user (no sudo):</p>
     <Command command={install} />
-    <p>The installer checks the SHA-256 and the Apple developer signature and puts only <code>mobd</code> in <code>~/.local/bin</code>. Add that to your PATH and check:</p>
+    <p>The installer checks the SHA-256 and the Apple developer signature and puts <code>mobd</code> in <code>~/.local/bin</code> and its <a href="/usb/">USB receiver</a> in <code>~/.local/lib/mobd</code>. Add that to your PATH and check:</p>
     <pre>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zshrc
 export PATH="$HOME/.local/bin:$PATH"
 mobd --version</pre>
@@ -78,7 +78,8 @@ mobd start --login # or mobd start, if it should not start at login</pre>
   <section id="uninstall">
     <h2>Uninstall</h2>
     <pre>mobd uninstall          # stops mobd and removes its service
-rm ~/.local/bin/mobd</pre>
+rm ~/.local/bin/mobd
+rm -rf ~/.local/lib/mobd   # the USB receiver</pre>
     <p>Settings stay in <code>~/.mobd</code> and conversations in <code>~/Library/Application Support/mob</code>; delete them if you no longer need them.</p>
   </section>
 </DocLayout>
